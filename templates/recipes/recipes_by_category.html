@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category_name }} Recipes{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">🍽️ {{ category_name }} Recipes</h2>
+
+{% if recipes %}
+<div class="row g-4">
+    {% for recipe in recipes %}
+    <div class="col-md-4">
+        <div class="card">
+            <img src="{{ recipe.image.url }}" class="card-img-top" alt="{{ recipe.title }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ recipe.title }}</h5>
+                <p class="card-text">{{ recipe.description|truncatewords:15 }}</p>
+                <a href="{% url 'recipe_detail' recipe.pk %}" class="btn btn-sm btn-primary">View Recipe</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No recipes found in this category yet.</p>
+{% endif %}
+{% endblock %}

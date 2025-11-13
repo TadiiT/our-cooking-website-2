@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Recipe Categories{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">🍱 Browse by Category</h2>
+<div class="list-group">
+    {% for key, label in categories %}
+    <a href="{% url 'recipes_by_category' key %}" class="list-group-item list-group-item-action">
+        {{ label }}
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}

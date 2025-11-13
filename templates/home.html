@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Our Cooking Website{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-5">🍽️ Featured Recipes</h2>
+<div class="row g-4">
+    {% for recipe in recipes %}
+    <div class="col-md-6 col-lg-4">
+        <a href="{% url 'recipe_detail' recipe.pk %}" style="text-decoration: none; color: inherit;">
+            <div class="card h-100">
+                <img src="{{ recipe.image.url }}" class="card-img-top" alt="{{ recipe.title }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ recipe.title }}</h5>
+                    <p class="card-text">{{ recipe.description|truncatewords:20 }}</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

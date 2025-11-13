@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">👋 Hello, {{ user.username }}!</h2>
+
+<h4>Your Recipes:</h4>
+{% if user_recipes %}
+    <div class="row g-4 mt-3">
+        {% for recipe in user_recipes %}
+        <div class="col-md-4">
+            <div class="card">
+                <img src="{{ recipe.image.url }}" class="card-img-top" alt="{{ recipe.title }}">
+               <div class="card-body">
+    <h5 class="card-title">{{ recipe.title }}</h5>
+    <p class="card-text">{{ recipe.description|truncatewords:15 }}</p>
+    <a href="{% url 'recipe_detail' recipe.pk %}" class="btn btn-sm btn-primary">View</a>
+    <a href="{% url 'edit_recipe' recipe.pk %}" class="btn btn-sm btn-warning">Edit</a>
+    <a href="{% url 'delete_recipe' recipe.pk %}" class="btn btn-sm btn-danger">Delete</a>
+</div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>You haven't submitted any recipes yet.</p>
+    <a href="{% url 'submit_recipe' %}" class="btn btn-success">Submit your first recipe</a>
+{% endif %}
+{% endblock %}

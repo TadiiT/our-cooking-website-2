@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}Submit Recipe{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">📝 Submit Your Recipe</h2>
+
+<form method="POST" enctype="multipart/form-data" class="row g-3 needs-validation" novalidate>
+    {% csrf_token %}
+
+    <div class="col-md-6">
+        <label for="id_title" class="form-label">Recipe Title</label>
+        {{ form.title|add_class:"form-control" }}
+    </div>
+
+    <div class="col-md-6">
+        <label for="id_category" class="form-label">Category</label>
+        {{ form.category|add_class:"form-select" }}
+    </div>
+
+    <div class="col-12">
+        <label for="id_description" class="form-label">Short Description</label>
+        {{ form.description|add_class:"form-control" }}
+    </div>
+
+    <div class="col-12">
+        <label for="id_ingredients" class="form-label">Ingredients</label>
+        {{ form.ingredients|add_class:"form-control" }}
+    </div>
+
+    <div class="col-12">
+        <label for="id_instructions" class="form-label">Instructions</label>
+        {{ form.instructions|add_class:"form-control" }}
+    </div>
+
+    <div class="col-md-6">
+        <label for="id_cooking_time" class="form-label">Cooking Time (minutes)</label>
+        {{ form.cooking_time|add_class:"form-control" }}
+    </div>
+
+    <div class="col-md-6">
+        <label for="id_servings" class="form-label">Servings</label>
+        {{ form.servings|add_class:"form-control" }}
+    </div>
+
+    <div class="col-md-12">
+        <label for="id_image" class="form-label">Upload Image</label>
+        {{ form.image|add_class:"form-control" }}
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-success mt-3">Submit Recipe</button>
+    </div>
+</form>
+{% endblock %}
